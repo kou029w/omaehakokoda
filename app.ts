@@ -1,22 +1,23 @@
 import { Hono } from "hono";
+import { html } from "hono/html";
 
 const app = new Hono();
 
 app.get("/", (c) => {
   const ip = c.req.header("x-forwarded-for");
-  const lat = c.req.header("x-vercel-ip-latitude");
-  const lng = c.req.header("x-vercel-ip-longitude");
+  const lat = Number(c.req.header("x-vercel-ip-latitude"));
+  const lng = Number(c.req.header("x-vercel-ip-longitude"));
   const city = c.req.header("x-vercel-ip-city");
   const country = c.req.header("x-vercel-ip-country");
 
-  return c.html(`
+  return c.html(html`
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>お前はここだ</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" />
   <style>
     body {
       margin: 0;
@@ -60,7 +61,7 @@ app.get("/", (c) => {
     <a href="https://github.com/kou029w/omaehakokoda" target="_blank" style="color: white; text-decoration: underline; margin-top: 10px; display: inline-block;">🔗 GitHub</a>
   </div>
 
-  <script src="https://unpkg.com/leaflet"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
   <script>
     const lat = ${lat};
     const lng = ${lng};

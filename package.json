@@ -1,5 +1,6 @@
 {
+  "private": true,
   "dependencies": {
-    "hono": "latest"
+    "hono": "^5.0.5"
   }
 }
